@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deriv Traders X</title>
+<style>
+:root{--bg:#0d1b2a;--card:#16283d;--text:#eef4fa;--mute:#9fb3c8;--go:#f2b134}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:24px 20px}
+h1{font-size:2.2rem;line-height:1.15;margin:40px 0 12px}
+p,small{color:var(--mute)}
+button{width:100%;padding:14px;margin-top:12px;border-radius:8px;border:1px solid var(--go);background:none;color:var(--text);font:600 1rem system-ui;cursor:pointer}
+button.main{background:var(--go);color:var(--bg)}
+.acc{background:var(--card);border-radius:8px;padding:16px;margin-top:12px;display:flex;justify-content:space-between;gap:12px}
+footer{margin-top:48px}
+[hidden]{display:none!important}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px}
+nav button{width:auto;white-space:nowrap;margin:0;padding:8px 14px}
+nav button[aria-current]{background:var(--go);color:var(--bg)}
+a{color:var(--go)}
+select{width:100%;padding:12px;background:var(--card);color:var(--text);border:0;border-radius:8px;font:inherit}
+canvas{width:100%;background:var(--card);border-radius:8px;margin-top:12px}
+.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+.digits div{background:var(--card);border-radius:8px;padding:8px}
+body{background:radial-gradient(circle at 50% 0,#173b66,#06101f 60%) fixed}
+#loader{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#12457a,#020713 65%);display:grid;place-items:center;padding:20px;z-index:9;text-align:center}
+#loader svg{position:absolute;inset:0;width:100%;height:100%}
+.glass{position:relative;width:min(100%,380px);display:grid;gap:12px;padding:24px;border-radius:16px;background:#1b2b4499;border:1px solid #ffffff22;backdrop-filter:blur(8px)}
+.glass strong{font-size:1.4rem}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:#2fd4e6;animation:blink 1s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{to{opacity:.2}}
+.track{height:6px;border-radius:6px;background:#ffffff22;overflow:hidden}
+.track b{display:block;height:100%;width:10%;background:linear-gradient(90deg,#2fd4e6,#fff);transition:width .6s}
+.ends{display:flex;justify-content:space-between}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards button{min-height:110px;text-align:left;background:var(--card);border-color:#2b4a70;margin:0}
+.digits div{border-radius:50%;aspect-ratio:1;display:grid;place-content:center;padding:0;border:3px solid #2b4a70;font-size:.75rem}
+.digits div.hi{border-color:#22c58b}.digits div.lo{border-color:#ef5b5b}.digits div.now{background:var(--go);color:var(--bg)}
+.bar{display:flex;justify-content:space-between;padding:6px 10px;margin-top:8px;border-radius:20px;color:#06101f;font-weight:700;font-size:.85rem}
+.tabs{display:flex;gap:6px}.tabs button{margin:0;padding:8px}
+.mk{background:#fff;color:#06101f;border-radius:12px;padding:12px;margin-top:12px}
+.mk small{color:#456}.mk .price{color:#0a8f63;font-weight:700}
+.mk .digits div{background:#f4f7fb;color:#06101f}.mk .digits div.now{background:var(--go)}
+.strip{display:flex;gap:4px;margin-top:8px}.strip span{flex:1;text-align:center;background:#eaf0f7;border-radius:4px;font-size:.8rem}
+.mk{background:#fff;color:#14213d;border-radius:14px;padding:12px;margin-top:12px}
+.mk b{color:#0b8f6a;display:block}
+.ring{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+.ring span{aspect-ratio:1;border-radius:50%;border:3px solid #cfd8e6;display:grid;place-content:center;font-size:.75rem;line-height:1.2}
+.ring .g{background:#16b378;color:#fff}.ring .u{background:#2f6fed;color:#fff}.ring .r{background:#ef4444;color:#fff}.ring .o{background:#f59e0b;color:#fff}
+.ring .now{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed66}
+.last{display:flex;gap:4px;margin-top:8px}.last span{flex:1;text-align:center;border-radius:6px;background:#e8eef8}
+.cards button:nth-child(1){border-color:#2fd4e6}.cards button:nth-child(2){border-color:#f2b134}.cards button:nth-child(3){border-color:#22c58b}.cards button:nth-child(4){border-color:#a78bfa}
+.mk .digits div.hi{background:#16b378;color:#fff}.mk .digits div.hi2{background:#2f6fed;color:#fff}
+.mk .digits div.lo{background:#ef4444;color:#fff}.mk .digits div.lo2{background:#f59e0b;color:#fff}
+.mk .digits div.now{background:#7c3aed;color:#fff;border-color:#c4b5fd}
+</style>
+</head>
+<body>
+<div id="loader">
+<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity=".45" stroke-width="2"><path stroke="#22c58b" d="M10 469V520"/><path stroke="#22c58b" stroke-width="10" d="M10 500V489"/><path stroke="#ef5b5b" d="M32 469V520"/><path stroke="#ef5b5b" stroke-width="10" d="M32 489V500"/><path stroke="#22c58b" d="M54 460V520"/><path stroke="#22c58b" stroke-width="10" d="M54 500V480"/><path stroke="#ef5b5b" d="M76 460V524"/><path stroke="#ef5b5b" stroke-width="10" d="M76 480V504"/><path stroke="#ef5b5b" d="M98 484V545"/><path stroke="#ef5b5b" stroke-width="10" d="M98 504V525"/><path stroke="#22c58b" d="M120 467V545"/><path stroke="#22c58b" stroke-width="10" d="M120 525V487"/><path stroke="#ef5b5b" d="M142 467V525"/><path stroke="#ef5b5b" stroke-width="10" d="M142 487V505"/><path stroke="#22c58b" d="M164 469V525"/><path stroke="#22c58b" stroke-width="10" d="M164 505V489"/><path stroke="#22c58b" d="M186 425V509"/><path stroke="#22c58b" stroke-width="10" d="M186 489V445"/><path stroke="#ef5b5b" d="M208 425V488"/><path stroke="#ef5b5b" stroke-width="10" d="M208 445V468"/><path stroke="#22c58b" d="M230 414V488"/><path stroke="#22c58b" stroke-width="10" d="M230 468V434"/><path stroke="#ef5b5b" d="M252 414V457"/><path stroke="#ef5b5b" stroke-width="10" d="M252 434V437"/><path stroke="#ef5b5b" d="M274 417V483"/><path stroke="#ef5b5b" stroke-width="10" d="M274 437V463"/><path stroke="#ef5b5b" d="M296 443V502"/><path stroke="#ef5b5b" stroke-width="10" d="M296 463V482"/><path stroke="#22c58b" d="M318 437V502"/><path stroke="#22c58b" stroke-width="10" d="M318 482V457"/><path stroke="#22c58b" d="M340 414V477"/><path stroke="#22c58b" stroke-width="10" d="M340 457V434"/><path stroke="#ef5b5b" d="M362 414V476"/><path stroke="#ef5b5b" stroke-width="10" d="M362 434V456"/><path stroke="#ef5b5b" d="M384 436V476"/><path stroke="#ef5b5b" stroke-width="10" d="M384 456V456"/></g></svg>
+<div class="glass"><strong>Deriv Traders X</strong><small>Deriv Traders X Trading Workspace</small>
+<div class="dots"><i></i><i></i><i></i></div>
+<span id="step" role="status">Starting workspace…</span>
+<div class="track"><b id="fill"></b></div>
+<div class="ends"><small>Preparing workspace</small><small>Please wait</small></div></div>
+</div>
+<main>
+<strong>Deriv Traders X</strong>
+<nav><button data-v="welcome" aria-current="page">Home</button><button data-v="analysis">Analysis</button><button data-v="bots">Free bots</button><button data-v="account">Account</button></nav>
+<p id="status" role="status"></p>
+<div id="welcome" class="view">
+  <h1>Welcome. Study the market, then trade.</h1>
+  <p>Live Volatility charts, digit analysis and free bot files for Deriv.</p>
+  <div class="cards">
+    <button data-v="account"><strong>Log in or sign up</strong><br>Your Deriv account</button>
+    <button data-v="analysis"><strong>Analysis tools</strong><br>Live digits and chart</button>
+    <button data-v="bots"><strong>Free bots</strong><br>7 XML strategies</button>
+    <button id="manual"><strong>Manual trading</strong><br>Opens Deriv Trader</button>
+  </div>
+  <p>1. Create your Deriv account. 2. Check the analysis. 3. Try a bot on demo first.</p>
+</div>
+<div id="analysis" class="view" hidden>
+  <div class="tabs"><button class="main" id="tabC">D circles</button><button id="tabN">Normal tool</button></div>
+  <div id="circles"></div>
+  <div id="normal" hidden>
+  <select id="market" aria-label="Market"></select>
+  <h2 id="price">Connecting…</h2>
+  <canvas id="chart" width="600" height="320" aria-label="Price chart"></canvas>
+  <small>Last 100 ticks. Gold line is the 20-tick average.</small>
+  <div id="stats"></div>
+  <div class="digits" id="digits"></div>
+  <small>Last digits over 1,000 ticks. Past digits do not predict the next one.</small>
+  </div>
+</div>
+<div id="bots" class="view" hidden>
+  <h2>Free bots</h2>
+  <p>Download a bot, open <a href="https://dbot.deriv.com" target="_blank" rel="noopener">Deriv Bot</a>, choose Import, and run it on your demo account. Martingale raises the stake after losses and can empty an account quickly.</p>
+<div class="acc"><span>Over 2<br><small>1s Volatility 25 · uses martingale</small></span><a href="over2.xml" download>Download</a></div><div class="acc"><span>Under 7<br><small>1s Volatility 25 · uses martingale</small></span><a href="under7.xml" download>Download</a></div><div class="acc"><span>Even / Odd with entry<br><small>1s Volatility 25 · uses martingale</small></span><a href="even-odd.xml" download>Download</a></div><div class="acc"><span>Digit Under bot 1<br><small>1s Volatility 10 · uses martingale</small></span><a href="digit-bot-1.xml" download>Download</a></div><div class="acc"><span>Digit Under bot 2, with sounds<br><small>1s Volatility 25 · uses martingale</small></span><a href="digit-bot-2.xml" download>Download</a></div><div class="acc"><span>Over autobot, fast<br><small>1s Volatility 50 · uses martingale</small></span><a href="over-fast.xml" download>Download</a></div><div class="acc"><span>Rise / Fall momentum switch<br><small>1s Volatility 25 · uses martingale</small></span><a href="rise-fall.xml" download>Download</a></div>
+</div>
+<div id="account" class="view" hidden>
+<section id="home">
+  <h1>Your Deriv account, one login away</h1>
+  <p>Sign in securely on Deriv’s own page. We never see your password.</p>
+  <button class="main" id="signup">Create a Deriv account</button>
+  <button id="login">Log in with Deriv</button>
+</section>
+<section id="dash" hidden>
+  <h1>Your accounts</h1>
+  <div id="list"></div>
+  <button id="logout">Log out</button>
+</section>
+</div>
+<footer><details><summary><small>Risk &amp; fees</small></summary><small>Trading is risky. We may earn fees from your sign-up and trades.</small></details></footer>
+</main>
+<script>
+const APP_ID = '35iZYtrWazMJ8fBcpHsJj';
+const REDIRECT = 'https://derivz.netlify.app/';
+const PARTNER = 'T53X5ERALW8B';
+const $ = id => document.getElementById(id);
+const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const random = () => b64(crypto.getRandomValues(new Uint8Array(48)));
+
+async function go(register) {
+  const verifier = random(), state = random();
+  sessionStorage.setItem('v', verifier);
+  sessionStorage.setItem('s', state);
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+  const q = new URLSearchParams({ response_type:'code', client_id:APP_ID, redirect_uri:REDIRECT,
+    scope:'trade account_manage', state, code_challenge:b64(new Uint8Array(hash)), code_challenge_method:'S256' });
+  if (register) { q.set('prompt','registration'); q.set('t', PARTNER); q.set('utm_medium','affiliate'); }
+  location.href = 'https://auth.deriv.com/oauth2/auth?' + q;
+}
+
+function step(text, pct) { $('step').textContent = text; $('fill').style.width = pct + '%'; }
+async function load() {
+  step('Loading your Deriv accounts…', 70);
+  const r = await fetch('/api/accounts');
+  if (r.status === 401) return;
+  if (!r.ok) throw new Error('Could not load your accounts. Refresh to try again.');
+  const { data = [] } = await r.json();
+  $('list').replaceChildren(...[].concat(data).map(a => {
+    const row = document.createElement('div'); row.className = 'acc';
+    const name = document.createElement('span'), bal = document.createElement('strong');
+    name.textContent = `${a.account_type || 'Account'} ${a.account_id || ''}`;
+    bal.textContent = `${a.balance ?? ''} ${a.currency || ''}`;
+    row.append(name, bal); return row;
+  }));
+  if (!$('list').children.length) $('list').textContent = 'No Options account found yet.';
+  $('home').hidden = true; $('dash').hidden = false;
+}
+
+async function start() {
+  const p = new URLSearchParams(location.search);
+  if (p.has('code') || p.has('error')) {
+    history.replaceState({}, '', '/');
+    const state = sessionStorage.getItem('s'), verifier = sessionStorage.getItem('v');
+    sessionStorage.clear();
+    if (p.has('error') || !state || p.get('state') !== state) throw new Error('Login was not completed. Try again.');
+    step('Finishing sign in…', 45);
+    const r = await fetch('/api/token', { method:'POST', body:JSON.stringify({ code:p.get('code'), verifier }) });
+    if (!r.ok) throw new Error('Deriv login failed. Try again.');
+  }
+  await load();
+}
+
+function view(v) {
+  document.querySelectorAll('.view').forEach(e => e.hidden = e.id !== v);
+  document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v));
+}
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => view(b.dataset.v));
+if (location.search) view('account');
+
+const markets = {};
+for (const v of [10,25,50,75,100]) markets['R_' + v] = 'Volatility ' + v;
+for (const v of [10,15,25,30,50,75,90,100]) markets[`1HZ${v}V`] = `Volatility ${v} (1s)`;
+for (const [k, n] of Object.entries(markets)) $('market').add(new Option(n, k));
+let ws, ticks = [], dp = 2;
+
+function draw() {
+  if (!ticks.length) return;
+  const last = ticks.slice(-120), shown = last.slice(-100), c = $('chart').getContext('2d');
+  const avg = last.slice(19).map((_, i) => last.slice(i, i + 20).reduce((a, b) => a + b) / 20);
+  const lo = Math.min(...shown), hi = Math.max(...shown);
+  c.clearRect(0, 0, 600, 320);
+  for (const [line, color] of [[shown, '#eef4fa'], [avg.slice(-100), '#f2b134']]) {
+    c.beginPath(); c.strokeStyle = color; c.lineWidth = 2;
+    line.forEach((p, i) => c.lineTo((i + 100 - line.length) * 6, 305 - (p - lo) / (hi - lo || 1) * 290));
+    c.stroke();
+  }
+  const d = ticks.map(p => Number(p.toFixed(dp).slice(-1))), n = d.length;
+  const pct = f => (d.filter(f).length / n * 100).toFixed(1) + '%';
+  const up = shown.filter((p, i) => i && p > shown[i - 1]).length;
+  $('price').textContent = ticks.at(-1).toFixed(dp);
+  const bar = (x, y, f) => {
+    const p = d.filter(f).length / n * 100, e = document.createElement('div');
+    e.className = 'bar'; e.style.background = `linear-gradient(90deg,#22c58b ${p}%,#ef5b5b ${p}%)`;
+    e.append(...[`${x} ${p.toFixed(1)}%`, `${y} ${(100 - p).toFixed(1)}%`].map(t => Object.assign(document.createElement('span'), { textContent:t })));
+    return e;
+  };
+  $('stats').replaceChildren(bar('Even','Odd', x => x % 2 === 0), bar('Over 4','Under 5', x => x > 4));
+  const count = [0,1,2,3,4,5,6,7,8,9].map(i => d.filter(x => x === i).length);
+  $('digits').replaceChildren(...count.map((v, i) => {
+    const e = document.createElement('div'); e.textContent = `${i}: ${(v / n * 100).toFixed(1)}%`;
+    if (v === Math.max(...count)) e.className = 'hi';
+    if (v === Math.min(...count)) e.className = 'lo';
+    if (i === d.at(-1)) e.classList.add('now');
+    return e;
+  }));
+}
+
+const el = (tag, cls, text = '') => Object.assign(document.createElement(tag), { className:cls, textContent:text });
+function split(a, b, p, q) {
+  const e = el('div', 'bar');
+  e.style.background = `linear-gradient(90deg,#22c58b ${p / (p + q || 1) * 100}%,#ef5b5b 0)`;
+  e.append(el('span', '', `${a} ${p.toFixed(1)}%`), el('span', '', `${b} ${q.toFixed(1)}%`));
+  return e;
+}
+function watch(symbol, name) {
+  const card = el('div', 'mk'), price = el('div', 'price', 'Connecting…'), body = el('div', '');
+  card.append(el('strong', '', name), el('small', '', ' · last 120'), price, body);
+  $('circles').append(card);
+  let list = [], places = 2;
+  const open = () => {
+    const sock = new WebSocket('wss://api.derivws.com/trading/v1/options/ws/public');
+    sock.onopen = () => sock.send(JSON.stringify({ ticks_history:symbol, end:'latest', count:120, style:'ticks', subscribe:1 }));
+    sock.onclose = () => setTimeout(open, 5000);
+    sock.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.error) { price.textContent = m.error.message; return; }
+      places = m.pip_size ?? m.tick?.pip_size ?? places;
+      if (m.history) list = m.history.prices.map(Number);
+      if (m.tick) list = [...list, Number(m.tick.quote)].slice(-120);
+      if (!list.length) return;
+      const d = list.map(p => Number(p.toFixed(places).slice(-1))), n = d.length;
+      const pct = f => d.filter(f).length / n * 100;
+      const count = [0,1,2,3,4,5,6,7,8,9].map(i => pct(x => x === i));
+      const rank = [...count].sort((a, b) => a - b);
+      const grid = el('div', 'digits'), strip = el('div', 'strip');
+      grid.append(...count.map((v, i) => el('div', [v === rank[9] ? 'hi' : v === rank[0] ? 'lo' : v === rank[8] ? 'hi2' : v === rank[1] ? 'lo2' : '', i === d.at(-1) && 'now'].filter(Boolean).join(' '), `${i}: ${v.toFixed(1)}%`)));
+      strip.append(...d.slice(-10).map(x => el('span', '', x)));
+      const moves = list.slice(1).map((p, i) => Math.sign(p - list[i])), mp = s => moves.filter(x => x === s).length / (moves.length || 1) * 100;
+      price.textContent = list.at(-1).toFixed(places);
+      body.replaceChildren(grid, strip,
+        split('Even', 'Odd', pct(x => x % 2 === 0), pct(x => x % 2 === 1)),
+        split('Rise', 'Fall', mp(1), mp(-1)),
+        split('Over 4', 'Under 5', pct(x => x > 4), pct(x => x < 5)));
+    };
+  };
+  open();
+}
+for (const [k, n] of Object.entries(markets)) watch(k, n);
+const tab = c => { $('circles').hidden = !c; $('normal').hidden = c; $('tabC').className = c ? 'main' : ''; $('tabN').className = c ? '' : 'main'; };
+$('tabC').onclick = () => tab(true);
+$('tabN').onclick = () => tab(false);
+
+function connect() {
+  if (ws) { ws.onclose = null; ws.close(); }
+  ticks = []; $('price').textContent = 'Connecting…';
+  ws = new WebSocket('wss://api.derivws.com/trading/v1/options/ws/public');
+  ws.onopen = () => ws.send(JSON.stringify({ ticks_history: $('market').value, end: 'latest', count: 1000, style: 'ticks', subscribe: 1 }));
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.error) { $('price').textContent = m.error.message; return; }
+    if (m.pip_size != null) dp = m.pip_size;
+    if (m.history) ticks = m.history.prices.map(Number);
+    if (m.tick) { dp = m.tick.pip_size ?? dp; ticks.push(Number(m.tick.quote)); ticks = ticks.slice(-1000); }
+    draw();
+  };
+  ws.onclose = () => setTimeout(connect, 3000);
+}
+$('market').onchange = connect;
+
+connect();
+$('manual').onclick = () => window.open('https://app.deriv.com', '_blank', 'noopener');
+
+$('signup').onclick = () => go(true);
+$('login').onclick = () => go(false);
+$('logout').onclick = async () => { await fetch('/api/logout', { method:'POST' }); location.reload(); };
+start().catch(e => $('status').textContent = e.message)
+  .finally(() => { step('Ready', 100); setTimeout(() => $('loader').hidden = true, 1200); });
+</script>
+</body>
+</html>
