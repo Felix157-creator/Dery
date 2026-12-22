@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="Deriv Traders X — independent market analysis, Deriv account connection and trading tools.">
+<title>Deriv Traders X</title>
+<style>
+:root{--bg:#08090c;--panel:#11151d;--panel2:#171e29;--gold:#08c8e8;--gold2:#67eaff;--ink:#f4f8ff;--muted:#9baec4;--line:#1d3850;--green:#4ee2b0;--red:#e16c76}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#102f55 0,#050914 57%),radial-gradient(circle at 85% 45%,rgba(0,190,255,.10),transparent 32%);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:var(--gold2)}.wrap{max-width:1120px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold2);font:800 23px Georgia;background:linear-gradient(145deg,#252015,#10131a)}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);letter-spacing:2px;font-size:10px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:6px 11px;color:var(--muted);font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:14px 0;scrollbar-width:thin}nav button{font-size:12px}nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 15px;border-radius:10px;white-space:nowrap}
+nav button[aria-current]{background:var(--gold);border-color:var(--gold);color:#15120b;font-weight:800}
+.btn.primary{background:linear-gradient(135deg,#5cecff,#008fc7);color:#03131e;border:0;font-weight:800}.btn.danger{border-color:#8e3d48;color:#ffb7bd}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:35px 22px 26px;border:1px solid rgba(20,197,236,.20);border-radius:20px;margin:12px 0 18px;background:radial-gradient(ellipse at 75% 45%,rgba(0,186,255,.18),transparent 42%),linear-gradient(135deg,rgba(10,35,61,.85),rgba(5,12,25,.9));box-shadow:0 18px 60px rgba(0,0,0,.22)}.eyebrow{color:var(--gold2);letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font:600 clamp(34px,6vw,58px)/1.08 Georgia;margin:10px 0}.hero p{max-width:700px;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,rgba(13,31,51,.96),rgba(8,15,28,.98));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-12{grid-column:span 12}
+h2,h3{margin:0 0 12px}h2{font:600 25px Georgia}h3{font-size:15px}.muted,small{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.metric{font:700 25px ui-monospace,monospace}.gold{color:var(--gold2)}.positive{color:var(--green)}.negative{color:var(--red)}
+select,input{background:#0b0f15;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:11px;width:100%;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+canvas{width:100%;height:260px;background:#0b1018;border-radius:10px;margin-top:12px}.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.digit{background:#0b1018;border:1px solid var(--line);border-radius:9px;text-align:center;padding:9px 3px}.digit b{display:block;font:700 18px ui-monospace}.digit small{font-size:11px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.notice{border-left:3px solid var(--gold);background:#211c12;padding:11px 13px;border-radius:7px;color:#e8d9b8;font-size:13px;margin:12px 0}.warning{border-left-color:var(--red);background:#251419;color:#f0c4c8}
+.view[hidden],section[hidden]{display:none!important}.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;background:#0c1118;border:1px solid var(--line);border-radius:10px}.item small{display:block}
+.view{animation:fadein .22s ease-out}@keyframes fadein{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0;color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 5px}th{color:var(--muted);font-weight:600}
+@media(max-width:760px){.span-8,.span-6,.span-4{grid-column:span 12}.wrap{padding:13px}.hero{padding-top:24px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand"><div class="mark">D</div><div><b>DERIV TRADERS X</b><small>INDEPENDENT TRADING TOOLS</small></div></div><span class="pill" id="connection">● MARKET CONNECTING</span></header>
+<nav aria-label="Main navigation">
+<button data-view="home" aria-current="page">Dashboard</button><button data-view="cloud">Cloud Trader</button><button data-view="bots">Free Bots</button><button data-view="builder">Bot Builder</button><button data-view="bulk">Bulk Trader</button><button data-view="analysis">Analysis Tools</button><button data-view="trade">Manual Trading</button><button data-view="account">Account</button>
+</nav>
+<p id="status" role="status" aria-live="polite" class="muted"></p>
+
+<main>
+<section id="home" class="view">
+<div class="hero"><div class="eyebrow">DERIV TRADERS X • YOUR TRADING WORKSPACE</div><h1>Welcome to <span class="gold">Deriv Traders X</span></h1><p>Connect your Deriv account, explore live market analysis, load trading strategies and manage your trading activity from one workspace.</p>
+<div class="row"><button class="btn primary" data-view="account">Connect Deriv account</button><button class="btn" data-view="cloud">Open Cloud Trader</button></div></div>
+<div class="grid">
+<div class="card span-4"><h3>01 / Cloud Trader</h3><p class="muted">Open your connected Deriv workspace and review your account before trading.</p><button class="btn" data-view="cloud">Open workspace</button></div>
+<div class="card span-4"><h3>02 / Trading Bots</h3><p class="muted">Browse free XML strategies and open them in Deriv Bot. Always test with demo first.</p><button class="btn" data-view="bots">Browse bots</button></div>
+<div class="card span-4"><h3>03 / Market Analysis</h3><p class="muted">View live ticks, digit frequency and volatility-market statistics.</p><button class="btn" data-view="analysis">Open analysis</button></div>
+</div>
+</section>
+
+<section id="cloud" class="view" hidden>
+<h2>Cloud Trader</h2><p class="muted">Your connected Deriv account workspace. Select an account below, then continue to manual trading or strategy tools.</p>
+<div class="grid">
+<div class="card span-8"><div class="row between"><h3>Trading workspace</h3><span class="pill" id="cloudState">ACCOUNT NOT CONNECTED</span></div><div class="metric gold" id="cloudBalance">—</div><p class="muted">Account balance appears after you authorise Deriv and select an account.</p><div class="row"><button class="btn primary" data-view="trade">Open Manual Trading</button><button class="btn" data-view="analysis">Open Analysis Tools</button></div></div>
+<div class="card span-4"><h3>Account access</h3><p class="muted">Use the official Deriv authorisation flow. Your password is entered only on Deriv.</p><button class="btn" data-view="account">Connect / switch account</button></div>
+<div class="card span-12"><h3>Trading safety</h3><p class="muted">Cloud Trader does not run trades in the background. Website purchases require a quote and your confirmation. Use a demo account to test first.</p></div>
+</div>
+</section>
+<section id="builder" class="view" hidden>
+<h2>Bot Builder</h2><p class="muted">Configure a basic strategy outline and export its settings. This builder does not execute trades or generate a guaranteed-profit bot.</p>
+<div class="grid"><div class="card span-6"><label for="builderMarket">Market</label><select id="builderMarket"></select><label for="builderContract">Contract type</label><select id="builderContract"><option>Digit Over</option><option>Digit Under</option><option>Digit Matches</option><option>Digit Differs</option><option>Rise</option><option>Fall</option></select><label for="builderStake">Starting stake</label><input id="builderStake" type="number" min="0.35" step="0.01" value="1"><label for="builderDuration">Duration (ticks)</label><input id="builderDuration" type="number" min="1" max="10" value="1"><label for="builderBarrier">Digit barrier</label><input id="builderBarrier" type="number" min="0" max="9" value="5"><button class="btn primary" id="buildStrategy">Generate strategy summary</button></div><div class="card span-6"><h3>Strategy preview</h3><pre id="strategyPreview" style="white-space:pre-wrap;color:var(--gold2);font:13px/1.7 ui-monospace,monospace">Choose your settings and generate a summary.</pre><button class="btn" id="copyStrategy">Copy settings</button></div></div>
+<div class="notice">A settings summary is not an executable Deriv Bot XML file. Import only trusted bot files and inspect their logic before running.</div>
+</section>
+<section id="bulk" class="view" hidden>
+<h2>Bulk Trader</h2><p class="muted">Prepare multiple trade ideas for review. This panel does not submit bulk purchases automatically.</p>
+<div class="card"><div class="formgrid"><div><label for="bulkMarket">Market</label><select id="bulkMarket"></select></div><div><label for="bulkStake">Stake per trade</label><input id="bulkStake" type="number" min="0.35" step="0.01" value="1"></div><div><label for="bulkCount">Number of entries</label><input id="bulkCount" type="number" min="1" max="10" value="3"></div><div><label for="bulkContract">Contract</label><select id="bulkContract"><option value="DIGITOVER">Digit Over</option><option value="DIGITUNDER">Digit Under</option><option value="DIGITMATCH">Digit Matches</option><option value="DIGITDIFF">Digit Differs</option><option value="CALL">Rise</option><option value="PUT">Fall</option></select></div></div><button class="btn primary" id="prepareBulk">Prepare review list</button><div id="bulkReview" class="list" style="margin-top:12px"></div><div class="notice warning">Bulk entries can multiply losses. Each real-money trade must be assessed separately in Manual Trading.</div></div>
+</section>
+
+<section id="analysis" class="view" hidden>
+<div class="row between"><h2>Market analysis</h2><select id="market" style="max-width:260px" aria-label="Market"></select></div>
+<div class="grid">
+<div class="card span-8"><div class="row between"><span class="muted">LATEST QUOTE</span><span class="pill" id="tickcount">0 ticks</span></div><div class="metric" id="price">Connecting…</div><canvas id="chart" width="900" height="320" aria-label="Recent price chart"></canvas><small>Recent tick prices. Gold line shows the 20-tick moving average.</small></div>
+<div class="card span-4"><h3>Digit distribution</h3><p class="muted">Based on the last 1,000 received ticks.</p><div id="digits" class="digits"></div><p id="stats" class="muted"></p></div>
+</div><div class="notice">Past digit frequencies and price movements do not predict the next outcome. This panel is an analytical display, not a guaranteed signal.</div>
+</section>
+
+<section id="trade" class="view" hidden>
+<h2>Trading terminal</h2>
+<div class="notice warning">Trading can result in the loss of your entire stake. Real-account trading is disabled until you select a real account and separately confirm each purchase. Start with demo.</div>
+<div class="grid">
+<div class="card span-6">
+<h3>Contract setup</h3>
+<div class="formgrid">
+<div><label for="tradeAccount">Deriv account</label><select id="tradeAccount"><option value="">Connect an account first</option></select></div>
+<div><label for="tradeSymbol">Market</label><select id="tradeSymbol"></select></div>
+<div><label for="contractType">Contract</label><select id="contractType"><option value="DIGITOVER">Digit Over</option><option value="DIGITUNDER">Digit Under</option><option value="DIGITMATCH">Digit Matches</option><option value="DIGITDIFF">Digit Differs</option><option value="CALL">Rise</option><option value="PUT">Fall</option></select></div>
+<div><label for="stake">Stake</label><input id="stake" type="number" min="0.35" max="100" step="0.01" value="1"></div>
+<div id="barrierWrap"><label for="barrier">Digit / barrier (0–9)</label><input id="barrier" type="number" min="0" max="9" step="1" value="5"></div>
+<div><label for="duration">Duration (ticks)</label><input id="duration" type="number" min="1" max="10" step="1" value="1"></div>
+</div>
+<div id="realConfirmWrap" hidden><label><input id="realConfirm" type="checkbox" style="width:auto"> I understand this is a REAL account and this trade can lose real money.</label></div>
+<div class="row"><button id="quoteBtn" class="btn">Get price quote</button><button id="buyBtn" class="btn primary" disabled>Confirm purchase</button></div>
+<div id="quote" class="muted" aria-live="polite"></div>
+</div>
+<div class="card span-6"><h3>Account overview</h3><div id="accountSummary" class="muted">Connect Deriv to load your accounts.</div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Open positions</h3><div id="positions" class="list muted">No account connected.</div></div>
+<div class="card span-12"><h3>Recent activity</h3><div style="overflow:auto"><table><thead><tr><th>Time</th><th>Contract</th><th>Market</th><th>Stake</th><th>Result</th></tr></thead><tbody id="activity"><tr><td colspan="5" class="muted">No trades in this session.</td></tr></tbody></table></div></div>
+</div>
+</section>
+
+<section id="bots" class="view" hidden>
+<h2>Free Deriv Bot files</h2><p class="muted">Download an XML strategy, open Deriv Bot and import it. Review every block and setting before running. The supplied strategies include stake progression / Martingale logic, which can rapidly increase losses.</p>
+<div id="botList" class="list"></div>
+<div class="notice warning">These are third-party strategy files supplied with this project, not Deriv-endorsed bots. Use a demo account first. No strategy guarantees profit.</div>
+</section>
+
+<section id="account" class="view" hidden>
+<div id="signedOut" class="card"><h2>Connect your Deriv account</h2><p class="muted">Sign in on Deriv's official authorization page. This site does not ask for or store your Deriv password.</p><div class="row"><button class="btn primary" id="signup">Create Deriv account</button><button class="btn" id="login">Log in with Deriv</button></div><p class="muted">New users can register through Deriv's own registration page. Existing users can authorize access to their account.</p></div>
+<div id="signedIn" hidden>
+<div class="row between"><h2>Your accounts</h2><button class="btn danger" id="logout">Log out</button></div>
+<div id="accounts" class="list"></div>
+<p class="muted">Select the account you want to use in the Trade tab. Demo and real accounts are clearly identified.</p>
+</div>
+</section>
+</main>
+<footer>
+<p><b>Independent third-party service.</b> Deriv Traders X is not owned, operated or endorsed by Deriv. Deriv is a trademark of its respective owner. Trading involves substantial risk and may not be suitable for everyone. You can lose all money invested.</p>
+<p>Referral or affiliate tracking may apply if you register through this website. Any commission relationship must be disclosed clearly. No profit or accuracy claims are made.</p>
+</footer>
+</div>
+<script src="/assets/config.js"></script>
+<script type="module" src="/assets/app.js"></script>
+</body></html>
